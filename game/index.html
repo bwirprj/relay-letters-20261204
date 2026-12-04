@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Relay Letters</title>
+<link rel="stylesheet" href="/src/style.css">
+</head>
+<body>
+<div id="app">
+  <header class="masthead">
+    <div class="brand">RELAY<span>LETTERS</span></div>
+    <div class="tagline">A word game about borrowing letters</div>
+  </header>
+  <main>
+    <section id="screen-how" class="panel screen">
+      <h1>Pass the torch. Keep the letter.</h1>
+      <p class="lede">You are building a chain of words. Each new word must <strong>steal exactly one letter</strong> from the word before it, and bring in two fresh letters of its own.</p>
+      <div class="how-grid">
+        <div class="how-card"><span class="num">01</span><h2>Borrow one</h2><p>Your word reuses one letter from the previous word. No more, no less.</p></div>
+        <div class="how-card"><span class="num">02</span><h2>Bring two</h2><p>At least two letters in your word must be new to the whole chain.</p></div>
+        <div class="how-card"><span class="num">03</span><h2>Keep moving</h2><p>Four words in ninety seconds. A wrong guess costs one of your three hearts.</p></div>
+      </div>
+      <div class="example">
+        <div class="example-label">A LEGAL CHAIN</div>
+        <div class="example-words"><span>stone</span><b>&rarr;</b><span>noise</span><b>&rarr;</b><span>slice</span><b>&rarr;</b><span>price</span></div>
+        <div class="example-note">STONE lends the <em>o</em> to NOISE, NOISE lends the <em>i</em> to SLICE, SLICE lends the <em>c</em> to PRICE. Each step brings fresh letters too.</div>
+      </div>
+      <div class="controls"><span class="key">TYPE</span> a word &nbsp; <span class="key">ENTER</span> to lock it in &nbsp; <span class="key">BACKSPACE</span> to edit &nbsp; mouse works too</div>
+      <button id="start-btn" class="primary" type="button">Start the relay</button>
+    </section>
+
+    <section id="screen-play" class="panel screen hidden">
+      <div class="hud">
+        <div class="hud-stat"><span class="hud-label">CHAIN</span><span id="chain-count" class="hud-value">0 / 4</span></div>
+        <div class="hud-stat"><span class="hud-label">TIME</span><span id="time-value" class="hud-value">90</span></div>
+        <div class="hud-stat"><span class="hud-label">HEARTS</span><span id="hearts" class="hud-value">&hearts;&hearts;&hearts;</span></div>
+      </div>
+      <div class="rally">
+        <div class="rally-label">CURRENT WORD</div>
+        <div id="current-word" class="rally-word">STONE</div>
+        <div id="rally-hint" class="rally-hint">Borrow one letter. Bring two new ones.</div>
+      </div>
+      <div id="chain" class="chain"></div>
+      <form id="guess-form" class="guess-form" autocomplete="off">
+        <input id="guess" type="text" maxlength="9" placeholder="type your word" aria-label="Your word" autofocus>
+        <button type="submit" class="primary small">Lock it</button>
+      </form>
+      <div id="feedback" class="feedback">Your turn.</div>
+      <div id="keypad" class="keypad"></div>
+    </section>
+
+    <section id="screen-end" class="panel screen hidden">
+      <h1 id="end-title">Relay complete</h1>
+      <p id="end-line" class="lede"></p>
+      <div id="final-chain" class="final-chain"></div>
+      <div id="end-stats" class="end-stats"></div>
+      <button id="again-btn" class="primary" type="button">Run it again</button>
+    </section>
+  </main>
+  <footer>Four words. One borrowed letter each. Ninety seconds.</footer>
+</div>
+<script type="module" src="/src/main.js"></script>
+</body>
+</html>
